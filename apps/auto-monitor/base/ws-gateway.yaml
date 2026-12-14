@@ -12,9 +12,20 @@ spec:
       labels:
         app: ws-gateway
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: ws-gateway
           image: ghcr.io/mbah-javis/auto-monitor-ws-gateway:latest
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 4000
           env:
