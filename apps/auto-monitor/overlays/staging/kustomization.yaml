@@ -1,7 +1,18 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 namespace: staging
-
 resources:
-  - ../../base
+- ../../base
+images:
+- name: ghcr.io/mbah-javis/auto-monitor-backend
+  newName: ghcr.io/mbah-javis/auto-monitor-backend
+  newTag: 2794ed189a7492b8e1d8cfdeea9c1a43ba2ca155
+- name: ghcr.io/mbah-javis/auto-monitor-agent
+  newName: ghcr.io/mbah-javis/auto-monitor-agent
+  newTag: 2794ed189a7492b8e1d8cfdeea9c1a43ba2ca155
+- name: ghcr.io/mbah-javis/auto-monitor-ws-gateway
+  newName: ghcr.io/mbah-javis/auto-monitor-ws-gateway
+  newTag: 2794ed189a7492b8e1d8cfdeea9c1a43ba2ca155
+- name: ghcr.io/mbah-javis/auto-monitor-frontend
+  newName: ghcr.io/mbah-javis/auto-monitor-frontend
+  newTag: 2794ed189a7492b8e1d8cfdeea9c1a43ba2ca155
