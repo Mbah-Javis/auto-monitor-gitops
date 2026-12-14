@@ -12,12 +12,14 @@ spec:
       labels:
         app: agent
     spec:
+      automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: agent
           image: ghcr.io/mbah-javis/auto-monitor-agent:latest
+          imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
             allowPrivilegeEscalation: false

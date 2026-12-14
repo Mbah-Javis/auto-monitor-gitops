@@ -12,12 +12,14 @@ spec:
       labels:
         app: ws-gateway
     spec:
+      automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: ws-gateway
           image: ghcr.io/mbah-javis/auto-monitor-ws-gateway:latest
+          imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
             allowPrivilegeEscalation: false
