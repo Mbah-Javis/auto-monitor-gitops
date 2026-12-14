@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+    spec:
+      containers:
+        - name: agent
+          image: ghcr.io/mbah-javis/auto-monitor-main/agent:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PG_DSN
+              value: postgresql://$(PG_USER):$(PG_PASSWORD)@postgres:5432/agent_memory
+            - name: PG_USER
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: PG_USER
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: PG_PASSWORD
+            - name: BACKEND_URL
+              value: http://backend:8080
+            - name: WS_URL
+              value: http://ws-gateway:4000
+            - name: INTERNAL_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: INTERNAL_API_TOKEN
+            - name: MISTRAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: MISTRAL_API_KEY
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: OPENAI_API_KEY
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auto-monitor-secrets
+                  key: GEMINI_API_KEY
+            - name: LLM_PROVIDER_ORDER
+              value: "mistral,openai"
+            - name: REPOS_DIR
+              value: /data/repos
+            - name: HEARTBEAT_MINUTES
+              value: "5"
+          volumeMounts:
+            - name: agent-repos
+              mountPath: /data/repos
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+      volumes:
+        - name: agent-repos
+          persistentVolumeClaim:
+            claimName: agent-repos-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent
+spec:
+  selector:
+    app: agent
+  ports:
+    - port: 8000
+      targetPort: 8000
