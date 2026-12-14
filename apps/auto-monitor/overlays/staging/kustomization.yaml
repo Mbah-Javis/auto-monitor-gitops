@@ -6,13 +6,13 @@ resources:
 images:
 - name: ghcr.io/mbah-javis/auto-monitor-backend
   newName: ghcr.io/mbah-javis/auto-monitor-backend
-  newTag: dff8be97d156392d8fd4a355d2a82212d0c7c4b1
+  newTag: 4c7fad0ad2b1efc0a5266c8be599c61c63e0d815
 - name: ghcr.io/mbah-javis/auto-monitor-agent
   newName: ghcr.io/mbah-javis/auto-monitor-agent
-  newTag: dff8be97d156392d8fd4a355d2a82212d0c7c4b1
+  newTag: 4c7fad0ad2b1efc0a5266c8be599c61c63e0d815
 - name: ghcr.io/mbah-javis/auto-monitor-ws-gateway
   newName: ghcr.io/mbah-javis/auto-monitor-ws-gateway
-  newTag: dff8be97d156392d8fd4a355d2a82212d0c7c4b1
+  newTag: 4c7fad0ad2b1efc0a5266c8be599c61c63e0d815
 - name: ghcr.io/mbah-javis/auto-monitor-frontend
   newName: ghcr.io/mbah-javis/auto-monitor-frontend
-  newTag: dff8be97d156392d8fd4a355d2a82212d0c7c4b1
+  newTag: 4c7fad0ad2b1efc0a5266c8be599c61c63e0d815
