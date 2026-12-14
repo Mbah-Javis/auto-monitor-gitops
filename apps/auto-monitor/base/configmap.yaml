@@ -5,6 +5,8 @@ metadata:
 data:
   PUBLIC_URL: "http://localhost:3000"
   PUBLIC_WS_URL: "ws://localhost:4000"
+  LLM_PROVIDER: "mock"
+  LLM_PROVIDER_ORDER: "mistral,openai"
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
