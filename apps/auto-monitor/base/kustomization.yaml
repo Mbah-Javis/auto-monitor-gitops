@@ -9,3 +9,4 @@ resources:
   - postgres.yaml
   - mysql.yaml
   - configmap.yaml
+  - network-policy.yaml
