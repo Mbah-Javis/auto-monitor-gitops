@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: agent
-          image: ghcr.io/mbah-javis/auto-monitor-main/agent:latest
+          image: ghcr.io/mbah-javis/auto-monitor-agent:latest
           ports:
             - containerPort: 8000
           env:

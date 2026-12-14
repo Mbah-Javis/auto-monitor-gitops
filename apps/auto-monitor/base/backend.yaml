@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/mbah-javis/auto-monitor-main/backend:latest
+          image: ghcr.io/mbah-javis/auto-monitor-backend:latest
           ports:
             - containerPort: 8080
           env:
