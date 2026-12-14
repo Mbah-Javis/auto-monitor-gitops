@@ -18,8 +18,6 @@ spec:
           ports:
             - containerPort: 8000
           env:
-            - name: PG_DSN
-              value: postgresql://$(PG_USER):$(PG_PASSWORD)@postgres:5432/agent_memory
             - name: PG_USER
               valueFrom:
                 secretKeyRef:
@@ -30,6 +28,8 @@ spec:
                 secretKeyRef:
                   name: auto-monitor-secrets
                   key: PG_PASSWORD
+            - name: PG_DSN
+              value: postgresql://$(PG_USER):$(PG_PASSWORD)@postgres:5432/agent_memory
             - name: BACKEND_URL
               value: http://backend:8080
             - name: WS_URL
